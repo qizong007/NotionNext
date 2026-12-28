@@ -1,5 +1,5 @@
 import { useGlobal } from '@/lib/global'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * 文章密码锁
@@ -7,15 +7,9 @@ import { useEffect, useRef } from 'react'
 export const PostLock = props => {
   const { validPassword } = props
   const { locale } = useGlobal()
-  const submitPassword = () => {
-    const p = document.getElementById('password')
-    if (!validPassword(p?.value)) {
-      const tips = document.getElementById('tips')
-      if (tips) {
-        tips.innerHTML = ''
-        tips.innerHTML = `<div style='color: var(--ed-accent)'>${locale.COMMON.PASSWORD_ERROR}</div>`
-      }
-    }
+  const [showError, setShowError] = useState(false)
+  const submitPassword = async () => {
+    setShowError(!(await validPassword(passwordInputRef.current?.value)))
   }
   const passwordInputRef = useRef(null)
   useEffect(() => {
@@ -53,7 +47,9 @@ export const PostLock = props => {
           textAlign: 'center'
         }}
       />
-      <div id='tips'></div>
+      <div id='tips' style={{ color: 'var(--ed-accent)' }}>
+        {showError && locale.COMMON.PASSWORD_ERROR}
+      </div>
       <button
         onClick={submitPassword}
         className='ed-page'

@@ -24,8 +24,8 @@ describe('Notion image URLs', () => {
     expect(url.searchParams.has('signature')).toBe(false)
   })
 
-  it('keeps external images and missing source fallbacks intact', () => {
-    const external = 'https://example.com/cover.jpg'
+  it('keeps blog OSS images and missing source fallbacks intact', () => {
+    const external = 'https://qizong007-obsidian.oss-cn-hangzhou.aliyuncs.com/cover.jpg'
     expect(mapImgUrl(external, image(external))).toBe(external + '?t=block-id')
     expect(mapImgUrl(signed, image(null))).toContain(signed)
   })
